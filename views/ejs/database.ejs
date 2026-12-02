@@ -31,11 +31,13 @@
             <h2>MongoDB Articles</h2>
 
             <p>
-                Explore articles stored in MongoDB Atlas
-                and retrieved using Mongoose.
+                Search, filter and explore articles
+                stored in MongoDB Atlas.
             </p>
 
         </section>
+
+        <!-- Database statistics -->
 
         <section class="database-stats">
 
@@ -45,13 +47,15 @@
             </div>
 
             <div class="database-stat">
-                <span>Database</span>
-                <strong>homework65</strong>
+                <span>Matching articles</span>
+                <strong>
+                    <%= pagination.filteredTotal %>
+                </strong>
             </div>
 
             <div class="database-stat">
-                <span>Collection</span>
-                <strong>articles</strong>
+                <span>Categories</span>
+                <strong><%= categories.length %></strong>
             </div>
 
             <div class="database-stat">
@@ -65,12 +69,222 @@
 
         </section>
 
+        <!-- Search and filters -->
+
+        <section class="database-filters">
+
+            <div class="database-filter-heading">
+                <h3>Search &amp; Filters</h3>
+
+                <p>
+                    Find articles using database queries.
+                </p>
+            </div>
+
+            <form
+                action="/database/articles"
+                method="GET"
+                class="database-filter-form"
+            >
+
+                <input type="hidden" name="page" value="1">
+
+                <div class="database-filter-field database-search">
+
+                    <label for="search">
+                        Search articles
+                    </label>
+
+                    <input
+                        type="search"
+                        id="search"
+                        name="search"
+                        placeholder="Search by title, description or content..."
+                        value="<%= filters.search %>"
+                        maxlength="100"
+                    >
+
+                </div>
+
+                <div class="database-filter-grid">
+
+                    <!-- Category -->
+
+                    <div class="database-filter-field">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select id="category" name="category">
+
+                            <option value="">
+                                All categories
+                            </option>
+
+                            <% categories.forEach(category => { %>
+
+                                <option
+                                    value="<%= category %>"
+                                    <%= filters.category === category
+                                        ? "selected"
+                                        : "" %>
+                                >
+                                    <%= category %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Author -->
+
+                    <div class="database-filter-field">
+
+                        <label for="author">
+                            Author
+                        </label>
+
+                        <select id="author" name="author">
+
+                            <option value="">
+                                All authors
+                            </option>
+
+                            <% authors.forEach(author => { %>
+
+                                <option
+                                    value="<%= author %>"
+                                    <%= filters.author === author
+                                        ? "selected"
+                                        : "" %>
+                                >
+                                    <%= author %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Sorting -->
+
+                    <div class="database-filter-field">
+
+                        <label for="sort">
+                            Sort by
+                        </label>
+
+                        <select id="sort" name="sort">
+
+                            <%
+                                const sortOptions = [
+                                    ["id_asc", "ID ascending"],
+                                    ["id_desc", "ID descending"],
+                                    ["newest", "Newest first"],
+                                    ["oldest", "Oldest first"],
+                                    ["title_asc", "Title A-Z"],
+                                    ["title_desc", "Title Z-A"]
+                                ];
+                            %>
+
+                            <% sortOptions.forEach(([value, label]) => { %>
+
+                                <option
+                                    value="<%= value %>"
+                                    <%= filters.sort === value
+                                        ? "selected"
+                                        : "" %>
+                                >
+                                    <%= label %>
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+
+                    </div>
+
+                    <!-- Page size -->
+
+                    <div class="database-filter-field">
+
+                        <label for="limit">
+                            Articles per page
+                        </label>
+
+                        <select id="limit" name="limit">
+
+                            <% [2, 6, 12, 24].forEach(limit => { %>
+
+                                <option
+                                    value="<%= limit %>"
+                                    <%= filters.limit === limit
+                                        ? "selected"
+                                        : "" %>
+                                >
+                                    <%= limit %> articles
+                                </option>
+
+                            <% }) %>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="database-filter-actions">
+
+                    <button
+                        type="submit"
+                        class="database-button"
+                    >
+                        Apply Filters
+                    </button>
+
+                    <a
+                        href="/database/articles"
+                        class="database-reset-button"
+                    >
+                        Reset Filters
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Search results -->
+
         <div class="database-section-heading">
 
-            <h3>All Articles</h3>
+            <div>
+
+                <h3>Articles</h3>
+
+                <p class="database-results-info">
+                    Showing
+                    <%= pagination.startIndex %>
+                    -
+                    <%= pagination.endIndex %>
+                    of
+                    <%= pagination.filteredTotal %>
+                    articles
+                </p>
+
+            </div>
 
             <a
-                href="/database/api/articles"
+                href="<%= buildPageUrl(pagination.page)
+                    .replace(
+                        '/database/articles',
+                        '/database/api/articles'
+                    ) %>"
                 class="database-api-link"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -87,8 +301,16 @@
                 <h3>No articles found</h3>
 
                 <p>
-                    The MongoDB collection is currently empty.
+                    Try changing your search
+                    or resetting the filters.
                 </p>
+
+                <a
+                    href="/database/articles"
+                    class="database-button"
+                >
+                    Clear Filters
+                </a>
 
             </div>
 
@@ -157,8 +379,119 @@
 
         <% } %>
 
+        <!-- Pagination -->
+
+        <% if (pagination.totalPages > 1) { %>
+
+            <nav
+                class="database-pagination"
+                aria-label="Article pagination"
+            >
+
+                <% if (pagination.hasPreviousPage) { %>
+
+                    <a
+                        class="pagination-button"
+                        href="<%= buildPageUrl(
+                            pagination.page - 1
+                        ) %>"
+                    >
+                        &larr; Previous
+                    </a>
+
+                <% } else { %>
+
+                    <span
+                        class="pagination-button disabled"
+                        aria-disabled="true"
+                    >
+                        &larr; Previous
+                    </span>
+
+                <% } %>
+
+                <div class="pagination-pages">
+
+                    <%
+                        const firstPage = Math.max(
+                            1,
+                            pagination.page - 2
+                        );
+
+                        const lastPage = Math.min(
+                            pagination.totalPages,
+                            pagination.page + 2
+                        );
+                    %>
+
+                    <% for (
+                        let page = firstPage;
+                        page <= lastPage;
+                        page++
+                    ) { %>
+
+                        <% if (page === pagination.page) { %>
+
+                            <span
+                                class="pagination-button active"
+                                aria-current="page"
+                            >
+                                <%= page %>
+                            </span>
+
+                        <% } else { %>
+
+                            <a
+                                class="pagination-button"
+                                href="<%= buildPageUrl(page) %>"
+                            >
+                                <%= page %>
+                            </a>
+
+                        <% } %>
+
+                    <% } %>
+
+                </div>
+
+                <% if (pagination.hasNextPage) { %>
+
+                    <a
+                        class="pagination-button"
+                        href="<%= buildPageUrl(
+                            pagination.page + 1
+                        ) %>"
+                    >
+                        Next &rarr;
+                    </a>
+
+                <% } else { %>
+
+                    <span
+                        class="pagination-button disabled"
+                        aria-disabled="true"
+                    >
+                        Next &rarr;
+                    </span>
+
+                <% } %>
+
+            </nav>
+
+        <% } %>
+
         <footer class="database-footer">
-            Powered by Express.js, Mongoose &amp; MongoDB Atlas
+
+            <p>
+                Page <%= pagination.page %>
+                of <%= pagination.totalPages %>
+            </p>
+
+            <p>
+                Powered by Express.js, Mongoose
+                &amp; MongoDB Atlas
+            </p>
+
         </footer>
 
     </main>

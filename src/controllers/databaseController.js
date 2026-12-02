@@ -1,4 +1,7 @@
-import { getAllArticles, getArticleById } from "../services/articleService.js";
+import {
+    getFilteredArticles,
+    getArticleById,
+} from "../services/articleService.js";
 
 // Validate numeric article ID.
 function isValidArticleId(rawId) {
@@ -15,14 +18,40 @@ function renderDatabaseError(res, status, message) {
     });
 }
 
+// Build pagination URL.
+function buildPageUrl(filters, page) {
+    const params = new URLSearchParams();
+
+    if (filters.search) {
+        params.set("search", filters.search);
+    }
+
+    if (filters.category) {
+        params.set("category", filters.category);
+    }
+
+    if (filters.author) {
+        params.set("author", filters.author);
+    }
+
+    params.set("sort", filters.sort);
+    params.set("limit", String(filters.limit));
+    params.set("page", String(page));
+
+    return `/database/articles?${params.toString()}`;
+}
+
 // GET /database/articles
 export async function renderDatabaseArticles(req, res) {
     try {
-        const articles = await getAllArticles();
+        const result = await getFilteredArticles(req.query);
 
         return res.render("ejs/database.ejs", {
-            articles,
-            totalArticles: articles.length,
+            ...result,
+
+            totalArticles: result.pagination.totalArticles,
+
+            buildPageUrl: (page) => buildPageUrl(result.filters, page),
         });
     } catch (error) {
         console.error("Failed to fetch articles:", error.message);
@@ -67,19 +96,23 @@ export async function renderDatabaseArticleById(req, res) {
 // GET /database/api/articles
 export async function getDatabaseArticles(req, res) {
     try {
-        const articles = await getAllArticles();
+        const result = await getFilteredArticles(req.query);
 
         return res.status(200).json({
             success: true,
+
             source: "MongoDB Atlas",
-            count: articles.length,
-            articles,
+
+            count: result.articles.length,
+
+            ...result,
         });
     } catch (error) {
         console.error("Failed to fetch articles:", error.message);
 
         return res.status(500).json({
             success: false,
+
             message: "Failed to fetch articles from database.",
         });
     }
@@ -116,6 +149,7 @@ export async function getDatabaseArticleById(req, res) {
 
         return res.status(500).json({
             success: false,
+
             message: "Failed to fetch article from database.",
         });
     }
