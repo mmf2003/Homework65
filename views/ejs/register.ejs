@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title><%= title %></title>
 
     <link rel="icon" href="/favicon.ico?v=2" type="image/x-icon">
@@ -14,29 +15,44 @@
 
     <header class="header">
         <div class="container header-inner">
+
             <h1>Node Dashboard</h1>
 
             <nav>
                 <a href="/users">Users</a>
                 <a href="/articles">Articles</a>
+                <a href="/database/articles">MongoDB</a>
                 <a href="/auth/login">Login</a>
                 <a href="/auth/register" class="active">Register</a>
 
                 <form class="theme-form" action="/theme" method="POST">
-                    <input type="hidden" name="redirectTo" value="<%= currentPath %>">
+
+                    <input
+                        type="hidden"
+                        name="redirectTo"
+                        value="<%= currentPath %>"
+                    >
 
                     <% if (theme === "dark") { %>
+
                         <input type="hidden" name="theme" value="light">
+
                         <button class="theme-toggle" type="submit">
                             Light mode
                         </button>
+
                     <% } else { %>
+
                         <input type="hidden" name="theme" value="dark">
+
                         <button class="theme-toggle" type="submit">
                             Dark mode
                         </button>
+
                     <% } %>
+
                 </form>
+
             </nav>
         </div>
     </header>
@@ -53,14 +69,17 @@
             </div>
 
             <% if (error) { %>
+
                 <div class="auth-error" role="alert">
                     <%= error %>
                 </div>
+
             <% } %>
 
             <form class="auth-form" action="/auth/register" method="POST">
 
                 <div class="form-group">
+
                     <label for="name">Full name</label>
 
                     <input
@@ -74,9 +93,11 @@
                         autocomplete="name"
                         required
                     >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="email">Email address</label>
 
                     <input
@@ -89,9 +110,11 @@
                         autocomplete="email"
                         required
                     >
+
                 </div>
 
                 <div class="form-group">
+
                     <label for="password">Password</label>
 
                     <input
@@ -106,10 +129,14 @@
                     >
 
                     <small>Minimum 8 characters.</small>
+
                 </div>
 
                 <div class="form-group">
-                    <label for="confirmPassword">Confirm password</label>
+
+                    <label for="confirmPassword">
+                        Confirm password
+                    </label>
 
                     <input
                         type="password"
@@ -121,6 +148,7 @@
                         autocomplete="new-password"
                         required
                     >
+
                 </div>
 
                 <button class="auth-submit" type="submit">

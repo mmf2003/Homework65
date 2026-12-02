@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>MongoDB Articles | Node Dashboard</title>
+
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/profile.css">
+    <link rel="stylesheet" href="/css/database.css">
+</head>
+
+<body data-theme="<%= theme %>">
+
+    <%- include("partials/databaseHeader") %>
+
+    <main class="container database-page">
+
+        <section class="database-hero">
+
+            <span class="database-badge">
+                MongoDB Atlas
+            </span>
+
+            <h2>MongoDB Articles</h2>
+
+            <p>
+                Explore articles stored in MongoDB Atlas
+                and retrieved using Mongoose.
+            </p>
+
+        </section>
+
+        <section class="database-stats">
+
+            <div class="database-stat">
+                <span>Total articles</span>
+                <strong><%= totalArticles %></strong>
+            </div>
+
+            <div class="database-stat">
+                <span>Database</span>
+                <strong>homework65</strong>
+            </div>
+
+            <div class="database-stat">
+                <span>Collection</span>
+                <strong>articles</strong>
+            </div>
+
+            <div class="database-stat">
+                <span>Query status</span>
+
+                <strong class="database-connected">
+                    <span class="status-dot"></span>
+                    Success
+                </strong>
+            </div>
+
+        </section>
+
+        <div class="database-section-heading">
+
+            <h3>All Articles</h3>
+
+            <a
+                href="/database/api/articles"
+                class="database-api-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View JSON API
+            </a>
+
+        </div>
+
+        <% if (articles.length === 0) { %>
+
+            <div class="database-empty">
+
+                <h3>No articles found</h3>
+
+                <p>
+                    The MongoDB collection is currently empty.
+                </p>
+
+            </div>
+
+        <% } else { %>
+
+            <section class="database-grid">
+
+                <% articles.forEach(article => { %>
+
+                    <article class="database-card">
+
+                        <div class="database-card-top">
+
+                            <span class="category-tag">
+                                <%= article.category %>
+                            </span>
+
+                            <span class="database-id">
+                                #<%= article.id %>
+                            </span>
+
+                        </div>
+
+                        <h3><%= article.title %></h3>
+
+                        <p><%= article.description %></p>
+
+                        <div class="database-card-meta">
+
+                            <span>
+                                By <%= article.author %>
+                            </span>
+
+                            <% if (article.createdAt) { %>
+
+                                <span>
+                                    <%= new Date(article.createdAt)
+                                        .toLocaleDateString("en-GB") %>
+                                </span>
+
+                            <% } %>
+
+                        </div>
+
+                        <div class="database-card-footer">
+
+                            <span class="database-source">
+                                <span class="status-dot"></span>
+                                MongoDB
+                            </span>
+
+                            <a
+                                class="database-button"
+                                href="/database/articles/<%= article.id %>"
+                            >
+                                Read Article &rarr;
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </section>
+
+        <% } %>
+
+        <footer class="database-footer">
+            Powered by Express.js, Mongoose &amp; MongoDB Atlas
+        </footer>
+
+    </main>
+
+</body>
+</html>

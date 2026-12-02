@@ -21,6 +21,7 @@
             <nav>
                 <a href="/users">Users</a>
                 <a href="/articles">Articles</a>
+                <a href="/database/articles">MongoDB</a>
                 <a href="/protected">Protected</a>
                 <a href="/auth/profile" class="active">Profile</a>
 
@@ -88,6 +89,7 @@
                 <div class="account-identity">
 
                     <h2><%= user.name %></h2>
+
                     <p><%= user.email %></p>
 
                     <span class="account-role <%= user.role === 'admin' ? 'role-admin' : 'role-user' %>">
@@ -127,11 +129,13 @@
                 </div>
 
                 <div class="account-row">
+
                     <span>Created at</span>
 
                     <strong>
                         <%= new Date(user.createdAt).toLocaleDateString("en-GB") %>
                     </strong>
+
                 </div>
 
                 <div class="account-row">
@@ -155,11 +159,13 @@
                 </div>
 
                 <div class="account-row">
+
                     <span>Administrator access</span>
 
                     <strong>
                         <%= user.role === "admin" ? "Granted" : "Restricted" %>
                     </strong>
+
                 </div>
 
             </div>

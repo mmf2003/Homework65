@@ -1,16 +1,26 @@
 import { Router } from "express";
 
 import {
+    renderDatabaseArticles,
+    renderDatabaseArticleById,
     getDatabaseArticles,
     getDatabaseArticleById,
 } from "../controllers/databaseController.js";
 
 const router = Router();
 
-// Get all articles from MongoDB.
-router.get("/articles", getDatabaseArticles);
+// HTML routes.
+router.get("/", (req, res) => {
+    res.redirect("/database/articles");
+});
 
-// Get a single article from MongoDB.
-router.get("/articles/:id", getDatabaseArticleById);
+router.get("/articles", renderDatabaseArticles);
+
+router.get("/articles/:id", renderDatabaseArticleById);
+
+// JSON API routes.
+router.get("/api/articles", getDatabaseArticles);
+
+router.get("/api/articles/:id", getDatabaseArticleById);
 
 export default router;
