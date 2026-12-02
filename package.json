@@ -8,7 +8,8 @@
         "start": "node server.js",
         "dev": "node --watch server.js",
         "test": "node --test",
-        "test:coverage": "node --test --experimental-test-coverage"
+        "test:coverage": "node --test --experimental-test-coverage",
+        "seed:articles": "node src/seeds/seedArticles.js"
     },
     "license": "ISC",
     "dependencies": {
