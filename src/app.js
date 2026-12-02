@@ -16,6 +16,7 @@ import articlesRoutes from "./routes/articlesRoutes.js";
 import themeRoutes from "./routes/themeRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 import protectedRoutes from "./routes/protectedRoutes.js";
+import databaseRoutes from "./routes/databaseRoutes.js";
 
 // Middleware.
 import { requestLogger } from "./middleware/requestLogger.js";
@@ -73,6 +74,9 @@ app.use("/users", usersRoutes);
 app.use("/articles", articlesRoutes);
 app.use("/theme", themeRoutes);
 app.use("/auth", authRoutes);
+
+// MongoDB routes.
+app.use("/database", databaseRoutes);
 
 // Error handling.
 app.use(notFoundHandler);
