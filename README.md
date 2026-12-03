@@ -1,114 +1,136 @@
-# Homework64 — Passport.js Authentication & Express Sessions
+# Homework65 — Express.js, Passport.js & MongoDB Atlas
 
-![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
-![Express.js](https://img.shields.io/badge/Express.js-000000?logo=express&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
-![Passport.js](https://img.shields.io/badge/Passport.js-34E27A?logo=passport&logoColor=black)
-![Tests](https://img.shields.io/badge/Tests-183%20passed-brightgreen)
-![Status](https://img.shields.io/badge/Status-Completed-success)
+## Project Overview
 
-## Project Description
+A full-stack Node.js application built with Express.js, Passport.js, Mongoose, and MongoDB Atlas.
 
-An Express.js web application implementing session-based authentication using Passport.js and the Local Strategy.
-
-This project extends Homework63 by replacing JWT-based authentication with Passport.js and server-side sessions managed by express-session.
-
-The application includes user registration, login, logout, protected routes, role-based access control, user and article management, dynamic Pug and EJS templates, and automated testing.
+This project extends Homework64 by integrating a cloud MongoDB database, implementing database-driven article pages, and providing advanced search, filtering, sorting, and pagination.
 
 ## Features
 
-- User registration with input validation.
-- Email and password authentication.
-- Passport Local Strategy.
-- Password hashing using bcryptjs.
-- User serialization and deserialization.
-- Server-side session management.
-- HttpOnly, Secure and SameSite cookie configuration.
-- Automatic authentication after registration.
-- Persistent authentication during the session lifetime.
-- Protected routes.
-- Role-Based Access Control (RBAC).
-- Administrator account initialization.
-- Users and articles management.
-- Personal user profile.
-- Light and dark theme switching.
-- Dynamic navigation based on authentication status.
-- Pug and EJS template engines.
-- Centralized error handling.
-- Request logging.
-- Automated integration and unit testing.
-- Code coverage analysis.
+### Authentication and Authorization
+
+- User registration and login
+- Passport.js Local Strategy
+- Session-based authentication
+- Password hashing with bcryptjs
+- Role-based access control
+- Protected routes
+- Administrator privileges
+- Personal user profile
+- Logout functionality
+
+### MongoDB Integration
+
+- MongoDB Atlas cloud database
+- Mongoose ODM
+- Environment-based database configuration
+- Article schema with validation
+- Database indexes
+- Automatic timestamps
+- Idempotent database seeding
+- Graceful database disconnection
+
+### Article Management
+
+- Retrieve articles from MongoDB
+- Display articles using EJS templates
+- Individual article details
+- Case-insensitive search
+- Category and author filtering
+- Sorting by ID, title, and creation date
+- Server-side pagination
+- JSON API
+- Empty states and error handling
+
+### User Interface
+
+- Responsive design
+- EJS and Pug template engines
+- Light and dark themes
+- Database statistics
+- Article cards
+- Search and filter controls
+- Pagination controls
 
 ## Technologies
 
-| Technology          | Purpose                           |
-| ------------------- | --------------------------------- |
-| Node.js             | JavaScript runtime                |
-| Express.js          | Web application framework         |
-| Passport.js         | Authentication middleware         |
-| passport-local      | Email and password authentication |
-| express-session     | Session management                |
-| bcryptjs            | Password hashing                  |
-| cookie-parser       | Cookie processing                 |
-| dotenv              | Environment configuration         |
-| Pug                 | Template engine                   |
-| EJS                 | Template engine                   |
-| Supertest           | HTTP integration testing          |
-| Node.js Test Runner | Automated testing                 |
-| CSS                 | Application styling               |
+| Technology      | Purpose               |
+| --------------- | --------------------- |
+| Node.js         | JavaScript runtime    |
+| Express.js      | Web framework         |
+| MongoDB Atlas   | Cloud database        |
+| Mongoose        | Object Data Modeling  |
+| Passport.js     | Authentication        |
+| express-session | Session management    |
+| bcryptjs        | Password hashing      |
+| EJS             | HTML templates        |
+| Pug             | HTML templates        |
+| dotenv          | Environment variables |
+| node:test       | Automated testing     |
+| Supertest       | HTTP testing          |
 
 ## Installation
 
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/mmf2003/Homework64.git
-cd Homework64
+git clone https://github.com/mmf2003/Homework65.git
+cd Homework65
 ```
 
-Install dependencies:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-## Environment Variables
+### 3. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file using `.env.example` as a template.
 
 ```env
 PORT=3000
 NODE_ENV=development
 
-SESSION_SECRET=your_generated_session_secret
+SESSION_SECRET=your_secure_session_secret
 SESSION_MAX_AGE=604800000
 
 ADMIN_NAME=Administrator
 ADMIN_EMAIL=admin@example.com
 ADMIN_PASSWORD=your_secure_admin_password
+
+MONGODB_URI=mongodb+srv://USERNAME:PASSWORD@CLUSTER.mongodb.net/homework65?retryWrites=true&w=majority&authSource=admin
 ```
 
-Generate a secure session secret:
+Replace the MongoDB credentials with your own MongoDB Atlas configuration.
+
+Never commit the `.env` file or expose database credentials.
+
+### 4. Configure MongoDB Atlas
+
+1. Create a MongoDB Atlas cluster.
+2. Create a database user.
+3. Configure Network Access.
+4. Create the `homework65` database.
+5. Create the `articles` collection.
+6. Add the connection string to `.env`.
+
+### 5. Seed the database
 
 ```bash
-node -e "console.log(require('node:crypto').randomBytes(64).toString('hex'))"
+npm run seed:articles
 ```
 
-Copy the generated value into `SESSION_SECRET`.
+The seed script inserts the initial articles into MongoDB. Existing articles are skipped to prevent duplicate records.
 
-The default session lifetime is seven days (604800000 milliseconds).
-
-The `.env` file must not be committed to the repository.
-
-## Running the Application
-
-Start the server:
+### 6. Start the application
 
 ```bash
 npm start
 ```
 
-Start the development server:
+Development mode:
 
 ```bash
 npm run dev
@@ -116,145 +138,183 @@ npm run dev
 
 Open the application:
 
-```text
 http://localhost:3000
-```
 
-## Authentication Flow
+## MongoDB Database Structure
 
-1. The user submits the registration or login form.
-2. Registration data is validated and the password is securely hashed.
-3. Passport Local Strategy verifies the user's credentials during login.
-4. Passport serializes the authenticated user's ID.
-5. Express-session stores authentication information on the server.
-6. The browser receives a session identifier in an HttpOnly cookie.
-7. Passport deserializes the user on subsequent requests.
-8. Protected middleware verifies the authentication status.
-9. Logout destroys the session and clears the session cookie.
+Database: `homework65`
+
+Collection: `articles`
+
+### Article Schema
+
+| Field       | Type     | Description                 |
+| ----------- | -------- | --------------------------- |
+| \_id        | ObjectId | MongoDB document identifier |
+| id          | Number   | Unique article identifier   |
+| title       | String   | Article title               |
+| description | String   | Short description           |
+| content     | String   | Article content             |
+| author      | String   | Article author              |
+| category    | String   | Article category            |
+| createdAt   | Date     | Creation timestamp          |
+| updatedAt   | Date     | Update timestamp            |
+
+The schema includes required field validation, string length restrictions, unique article IDs, and database indexes.
 
 ## Application Routes
 
-### Public Routes
+### MongoDB Routes
 
-| Method | Route                  | Description              |
-| ------ | ---------------------- | ------------------------ |
-| GET    | `/`                    | Application entry point  |
-| GET    | `/users`               | Display all users        |
-| GET    | `/users/:userId`       | Display user details     |
-| GET    | `/articles`            | Display all articles     |
-| GET    | `/articles/:articleId` | Display article details  |
-| GET    | `/favicon.ico`         | Application favicon      |
-| POST   | `/theme`               | Change application theme |
+| Method | Route                      | Description                       |
+| ------ | -------------------------- | --------------------------------- |
+| GET    | /database                  | Redirect to MongoDB articles      |
+| GET    | /database/articles         | Render database articles          |
+| GET    | /database/articles/:id     | Render article details            |
+| GET    | /database/api/articles     | Retrieve articles as JSON         |
+| GET    | /database/api/articles/:id | Retrieve a single article as JSON |
 
-### Authentication Routes
+### Existing Routes
 
-| Method | Route            | Description                    |
-| ------ | ---------------- | ------------------------------ |
-| GET    | `/auth/register` | Display registration form      |
-| POST   | `/auth/register` | Register a new account         |
-| GET    | `/auth/login`    | Display login form             |
-| POST   | `/auth/login`    | Authenticate using Passport    |
-| POST   | `/auth/logout`   | Logout and destroy the session |
+| Method | Route          | Description                |
+| ------ | -------------- | -------------------------- |
+| GET    | /              | Application entry point    |
+| GET    | /users         | Users page                 |
+| GET    | /users/:id     | User details               |
+| GET    | /articles      | Original articles page     |
+| GET    | /articles/:id  | Original article details   |
+| GET    | /auth/login    | Login page                 |
+| POST   | /auth/login    | Authenticate user          |
+| GET    | /auth/register | Registration page          |
+| POST   | /auth/register | Register user              |
+| POST   | /auth/logout   | Logout                     |
+| GET    | /auth/profile  | Personal profile           |
+| GET    | /auth/me       | Current authenticated user |
+| GET    | /auth/admin    | Administrator resource     |
+| GET    | /protected     | Protected resource         |
+| POST   | /theme         | Change application theme   |
 
-### Protected Routes
+## Search, Filtering and Pagination
 
-| Method | Route           | Description                    |
-| ------ | --------------- | ------------------------------ |
-| GET    | `/protected`    | Verify authenticated access    |
-| GET    | `/auth/profile` | Display personal profile       |
-| GET    | `/auth/me`      | Return authenticated user data |
+The MongoDB article list and JSON API support the following query parameters:
 
-### Administrator Routes
+| Parameter | Description                            | Default |
+| --------- | -------------------------------------- | ------- |
+| search    | Search title, description, and content | Empty   |
+| category  | Filter by category                     | All     |
+| author    | Filter by author                       | All     |
+| sort      | Sorting option                         | id_asc  |
+| page      | Current page                           | 1       |
+| limit     | Articles per page                      | 6       |
 
-| Method | Route                  | Description                 |
-| ------ | ---------------------- | --------------------------- |
-| GET    | `/auth/admin`          | Verify administrator access |
-| POST   | `/users`               | Create a user               |
-| PUT    | `/users/:userId`       | Update a user               |
-| DELETE | `/users/:userId`       | Delete a user               |
-| POST   | `/articles`            | Create an article           |
-| PUT    | `/articles/:articleId` | Update an article           |
-| DELETE | `/articles/:articleId` | Delete an article           |
+### Supported Sorting Options
 
-## Role-Based Access Control
+- `id_asc`
+- `id_desc`
+- `newest`
+- `oldest`
+- `title_asc`
+- `title_desc`
 
-| Permission              | Guest | User | Admin |
-| ----------------------- | ----- | ---- | ----- |
-| Browse users            | Yes   | Yes  | Yes   |
-| Read articles           | Yes   | Yes  | Yes   |
-| Change theme            | Yes   | Yes  | Yes   |
-| Access personal profile | No    | Yes  | Yes   |
-| Access protected route  | No    | Yes  | Yes   |
-| Manage users            | No    | No   | Yes   |
-| Manage articles         | No    | No   | Yes   |
-| Access admin route      | No    | No   | Yes   |
+Supported page sizes: `2`, `6`, `12`, and `24`.
 
-## Security
+### Request Examples
 
-The application implements the following security mechanisms:
+Search articles:
 
-- Password hashing with bcryptjs.
-- Password length and input validation.
-- Duplicate account prevention.
-- Server-side authentication sessions.
-- HttpOnly session cookies.
-- Secure cookies in production.
-- SameSite=Lax cookie configuration.
-- Session destruction during logout.
-- Role-based access control.
-- Environment-based secret management.
-- Protection against unsafe theme redirects.
-- Sanitized authentication responses.
-- Centralized error handling.
+```http
+GET /database/articles?search=Node.js
+```
 
-Production environments require HTTPS for Secure session cookies.
+Filter by category:
+
+```http
+GET /database/articles?category=Backend
+```
+
+Filter by author:
+
+```http
+GET /database/articles?author=Alex%20Johnson
+```
+
+Sort articles:
+
+```http
+GET /database/articles?sort=title_asc
+```
+
+Pagination:
+
+```http
+GET /database/articles?limit=2&page=2
+```
+
+Combined JSON API request:
+
+```http
+GET /database/api/articles?category=Backend&sort=newest&limit=6&page=1
+```
+
+## HTTP Status Codes
+
+| Status | Description                       |
+| ------ | --------------------------------- |
+| 200    | Successful request                |
+| 302    | Redirect                          |
+| 400    | Invalid request parameters        |
+| 401    | Authentication required           |
+| 403    | Access denied                     |
+| 404    | Resource not found                |
+| 500    | Internal server or database error |
 
 ## Project Structure
 
 ```text
-Homework64/
+Homework65/
 ├── public/
 │   ├── css/
-│   └── favicon.ico
+│   └── js/
 ├── src/
 │   ├── config/
-│   │   ├── passport.js
-│   │   ├── seedAdmin.js
-│   │   └── session.js
 │   ├── controllers/
 │   ├── data/
 │   ├── middleware/
 │   ├── models/
+│   │   └── Article.js
 │   ├── routes/
+│   │   └── databaseRoutes.js
+│   ├── seeds/
+│   │   └── seedArticles.js
+│   ├── services/
+│   │   └── articleService.js
+│   ├── utils/
+│   │   └── articleQuery.js
 │   └── app.js
 ├── tests/
-│   ├── homework64.test.js
-│   └── coverage.test.js
+│   ├── articleModel.test.js
+│   ├── articleQuery.test.js
+│   ├── articleService.test.js
+│   ├── databaseController.test.js
+│   ├── databaseRoutes.test.js
+│   └── database.test.js
 ├── views/
 │   ├── ejs/
 │   └── pug/
+├── .env.example
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
 ├── server.js
-├── test.js
 └── README.md
 ```
 
 ## Testing
 
-The application uses the built-in Node.js Test Runner and Supertest for automated unit and integration testing.
-
-Run all tests:
+Run all automated tests:
 
 ```bash
 npm test
-```
-
-Run advanced coverage tests:
-
-```bash
-node --test tests/coverage.test.js
 ```
 
 Generate a code coverage report:
@@ -263,113 +323,47 @@ Generate a code coverage report:
 npm run test:coverage
 ```
 
-### Test Coverage Areas
+Run MongoDB-related tests separately:
 
-- Public and protected routes.
-- User registration and validation.
-- Passport Local Strategy.
-- Authentication and authorization.
-- User serialization and deserialization.
-- Session persistence.
-- Session cookie security.
-- Administrator initialization.
-- Role-based access control.
-- Users CRUD operations.
-- Articles CRUD operations.
-- Password hashing and verification.
-- Duplicate account prevention.
-- Theme validation and redirects.
-- Static files and template rendering.
-- Error handling.
-- Logout and session destruction.
-- Edge cases and exceptional scenarios.
-
-### Final Test Results
-
-| Metric         |        Result |
-| -------------- | ------------: |
-| Total tests    |           183 |
-| Passed         |           183 |
-| Failed         |             0 |
-| Test suites    |            20 |
-| Cancelled      |             0 |
-| Skipped        |             0 |
-| TODO           |             0 |
-| Test pass rate |          100% |
-| Execution time | 23.96 seconds |
-
-```text
-tests 183
-suites 20
-pass 183
-fail 0
-cancelled 0
-skipped 0
-todo 0
-duration_ms 23962.9894
+```bash
+node --test tests/articleModel.test.js tests/articleQuery.test.js tests/articleService.test.js tests/databaseController.test.js tests/databaseRoutes.test.js tests/database.test.js
 ```
 
-### Testing Improvements
+### Test Coverage Areas
 
-| Metric         | Before | After |
-| -------------- | -----: | ----: |
-| Total tests    |    119 |   183 |
-| Test suites    |     13 |    20 |
-| Passed tests   |    119 |   183 |
-| Failed tests   |      0 |     0 |
-| Test pass rate |   100% |  100% |
+- Mongoose schema validation
+- Database connection configuration
+- Article service operations
+- Query parameter validation
+- Search and filtering
+- Sorting and pagination
+- Controller responses
+- Express routing
+- Database error handling
+- Authentication and authorization
+- Existing application functionality
 
-64 additional tests were implemented to improve code coverage, validate edge cases and verify security-related functionality.
+MongoDB-related unit and route tests use mocked database operations and do not require a live MongoDB Atlas connection.
 
-All 183 automated tests pass successfully.
+## Security
 
-## Available Scripts
-
-| Command                 | Description                   |
-| ----------------------- | ----------------------------- |
-| `npm start`             | Start the application         |
-| `npm run dev`           | Start development mode        |
-| `npm test`              | Run all automated tests       |
-| `npm run test:coverage` | Generate code coverage report |
+- Environment variables for sensitive configuration
+- Password hashing
+- Session-based authentication
+- Role-based authorization
+- Input validation
+- Escaped regular expression search
+- Whitelisted sorting options
+- Pagination limits
+- Database credentials excluded from version control
 
 ## Current Limitations
 
-- User accounts and application data are stored in memory.
-- Sessions use the default express-session MemoryStore.
-- Application data and sessions are reset after a server restart.
-- Production deployment requires a persistent database, a production-ready session store and HTTPS.
-
-## Future Improvements
-
-- PostgreSQL or MongoDB integration.
-- Redis session storage.
-- Google and Facebook OAuth authentication.
-- Email verification.
-- Password recovery.
-- CSRF protection.
-- Rate limiting.
-- Production deployment.
-- CI/CD integration.
-
-## Project Status
-
-**Completed**
-
-All mandatory assignment requirements have been implemented:
-
-- [x] Node.js and Express.js.
-- [x] Passport.js integration.
-- [x] Passport Local Strategy.
-- [x] User registration.
-- [x] User login and logout.
-- [x] Express session management.
-- [x] HttpOnly and Secure cookies.
-- [x] Protected route `/protected`.
-- [x] Authentication middleware.
-- [x] Automated testing.
-- [x] Advanced code coverage testing.
-- [x] Project documentation.
+- User accounts and sessions are stored in memory.
+- MongoDB article routes currently support read operations.
+- Mock-based tests do not replace live database integration testing.
+- The default session storage is intended for development.
 
 ## Author
 
-**GitHub:** https://github.com/mmf2003/Homework64.git
+GitHub: https://github.com/mmf2003/Homework65.git

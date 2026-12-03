@@ -4,11 +4,11 @@ export function themeMiddleware(req, res, next) {
     // Use light theme by default.
     const theme = savedTheme === "dark" ? "dark" : "light";
 
-    // Make theme available in all PUG and EJS templates.
+    // Make theme available in PUG and EJS templates.
     res.locals.theme = theme;
 
-    // Save the current page for redirection.
-    res.locals.currentPath = req.path;
+    // Preserve the current URL and query parameters.
+    res.locals.currentPath = req.originalUrl;
 
     next();
 }

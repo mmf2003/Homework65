@@ -14,12 +14,27 @@ export function setTheme(req, res) {
     });
 
     const allowedPages =
-        /^\/(?:(?:users|articles)(?:\/\d+)?|auth\/(?:register|login|profile))$/;
+        /^\/(?:(?:users|articles)(?:\/\d+)?|database\/articles(?:\/\d+)?|auth\/(?:register|login|profile))$/;
 
-    const redirectPath =
-        typeof redirectTo === "string" && allowedPages.test(redirectTo)
-            ? redirectTo
-            : "/users";
+    let redirectPath = "/users";
+
+    if (
+        typeof redirectTo === "string" &&
+        redirectTo.startsWith("/") &&
+        !redirectTo.startsWith("//") &&
+        !redirectTo.includes("\\")
+    ) {
+        try {
+            const baseUrl = "http://localhost";
+            const url = new URL(redirectTo, baseUrl);
+
+            if (url.origin === baseUrl && allowedPages.test(url.pathname)) {
+                redirectPath = url.pathname + url.search;
+            }
+        } catch {
+            redirectPath = "/users";
+        }
+    }
 
     return res.redirect(303, redirectPath);
 }
